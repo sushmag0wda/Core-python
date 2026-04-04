@@ -154,3 +154,23 @@ print(a is d)   # False (different value)
 ✔ This saves memory
 ✔ Called Interning
 '''
+# Integer Interning (Memory Concept)
+
+a = 10
+b = 10
+c = 10
+
+print(id(a), id(b), id(c))   # Same ID (small integers cached)
+
+d = 20
+e = 20
+f = 20
+
+print(id(d), id(e), id(f))   # Same ID
+
+print(a is b)   # True
+print(b is c)   # True
+print(c is f)   # False (different values)
+print(d is f)   # True
+
+#👉 Python caches small integers (usually -5 to 256).

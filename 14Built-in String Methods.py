@@ -25,17 +25,6 @@ print(data.split(","))
 # ['apple', 'banana', 'grapes']
 
 # -----------------------------------
-# split() and replace()
-# -----------------------------------
-
-s = "pentagon space"
-
-print(len(s))       # 14
-words = s.split()
-print(words)        # ['pentagon', 'space']
-print(len(words))   # 2
-
-# -----------------------------------
 # REPLACE
 # -----------------------------------
 

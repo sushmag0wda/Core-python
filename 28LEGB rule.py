@@ -8,15 +8,13 @@
 # example of LEGB rules
 # to know the scope of variable
 
-a = 10  # global variable
+from math import pi
+#pi=10 # global variable
+def fun3():
+    # pi=11 # enclosing variable
+    def fun4():
+        # pi=12 # local variable
+        print(pi)
+    fun4()
+fun3()
 
-def fun1():
-    # a = 100  # enclosing variable
-    
-    def fun2():
-        # a = 1000  # local variable
-        print(a)
-    
-    fun2()
-
-fun1()

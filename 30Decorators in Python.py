@@ -1,6 +1,7 @@
 '''Decorators in Python 
 
-A decorator is a function that wraps another function to extend its behavior without modifying the original function.
+A decorator is a function that wraps another function to extend its behavior without modifying the 
+original function.
 It works using functions as arguments and closures.
 
 ✅ Basic Idea of Decorators

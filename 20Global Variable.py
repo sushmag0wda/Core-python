@@ -1,5 +1,6 @@
 #example for global variable
 a=10#global variable stored in global space but actually stored in heap segment
+
 def fun1():
     print(a) #op-10
     b=20

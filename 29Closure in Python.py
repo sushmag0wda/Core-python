@@ -1,99 +1,102 @@
 # Closure in Python
 
-# A closure is when a function inside another function remembers the variables of the outer function, even after the outer function finishes execution.
+# A closure is when a function inside another function remembers the variables of the outer function,
+# even after the outer function finishes execution.
 
-def outer():
-    print("Inside outer")
-    
-    def inner():
-        print("Inside inner")
-        
-    return inner
+def outer_function(x):
+    def inner_function(y):
+        return x + y  # 'x' is remembered from outer_function
+    return inner_function  # Returns inner function address(closure)
 
-ref = outer()  
-print(ref)     
-ref()
+closure = outer_function(10)
+
+# Call the closure with different values of 'y'
+print(closure(5))  # Output: 15 (10 from outer + 5 from inner)
+print(closure(20)) # Output: 30 (10 from outer + 20 from inner)
 '''
 Flow of Control
 
 Start
   │
   ▼
-ref = outer()  ────────────────► Function call to outer()
-                                 │
-                                 ▼
-                           Entering outer()
-                                 │
-                                 ▼
-                       print("Inside outer")
-                                 │
-                                 ▼
-                       return inner (addr 2000)
-                                 │
-                                 ▼
-                        ref = 2000
-                                 │
-                                 ▼
-                        print(ref)
-                                 │
-                                 ▼
-                   <function inner at 2000>
-                                 │
-                                 ▼
-ref()  ───────────────────────► Function call to inner()
-                                 │
-                                 ▼
-                           Entering inner()
-                                 │
-                                 ▼
-                       print("Inside inner")
-                                 │
-                                 ▼
-                                End
+closure = outer_function(10) ─────────────► Function call to outer_function(10)
+                                            │
+                                            ▼
+                                      x = 10 stored
+                                            │
+                                            ▼
+                                return inner_function (addr 2000)
+                                            │
+                                            ▼
+                                      closure = 2000
+                                            │
+                                            ▼
+closure(5) ───────────────────────────────► Function call to inner_function(5)
+                                            │
+                                            ▼
+                                      return 10 + 5 = 15
+                                            │
+                                            ▼
+                                         15
+                                            │
+                                            ▼
+closure(20) ──────────────────────────────► Function call to inner_function(20)
+                                            │
+                                            ▼
+                                      return 10 + 20 = 30
+                                            │
+                                            ▼
+                                         30
+                                            │
+                                            ▼
+                                           End
 🔹 Step-by-Step Execution
 Step 1
-ref = outer()
 
-When outer() is called:
+closure = outer_function(10)
 
-"Inside outer" is printed.
+When outer_function(10) is called:
 
-The function does not call inner()
+x = 10
+inner_function(y) is defined
+It does NOT execute
+Returns the inner function
 
-Instead, it returns the inner function object
+So:
 
-So ref now stores the address of inner function.
+closure → inner_function (with x = 10 stored)
 
-Example (memory idea):
+Memory idea:
 
-outer -> 1000
-inner -> 2000
-ref = 2000
+outer_function → 1000
+inner_function → 2000
+closure = 2000
 Step 2
-print(ref)
 
-This prints something like:
+closure(5)
 
-<function outer.<locals>.inner at 0x00000123456>
-
-It shows the memory address of the inner function.
-
-Step 3
-ref()
-
-Now the inner function executes.
+Calls inner_function(5)
+It remembers x = 10
+10 + 5 = 15
 
 Output:
 
-Inside inner
+15
+Step 3
 
+closure(20)
 
-Final Output
-Inside outer
-<function outer.<locals>.inner at 0x...>
-Inside inner'''
+Calls inner_function(20)
+Still remembers x = 10
+10 + 20 = 30
 
-'''
+Output:
+
+30
+🔹 Final Output
+15
+30
+
 Closure vs Decorator
 | Feature        | Closure                  | Decorator                       |
 | -------------- | ------------------------ | ------------------------------- |

@@ -180,3 +180,32 @@ add, sub, mul, div = d.arith_op(a, b)
 In Python, multiple values are returned as a tuple and can be unpacked 
 into multiple variables.
 '''
+#practice
+
+def aop(a,b):
+    res1=a+b
+    res2=a-b
+    res3=a*b
+    res4=a/b
+    return res1,res2,res3,res4
+
+r1=aop(10,5)
+print(r1) #op-(15, 5, 50, 2.0)
+print(type(r1)) #op-<class 'tuple'>
+print(r1[0]) #op-15
+print(r1[1]) #op-5 
+print(r1[2]) #op-50
+print(r1[3]) #op-2.0
+
+def aop(a,b):
+    res1=a+b
+    res2=a-b
+    res3=a*b
+    res4=a/b
+    return res1,res2,res3,res4
+r1,r2,r3,r4=aop(10,5)
+print(r1) #op-15
+print(r2) #op-5
+print(r3) #op-50
+print(r4) #op-2.0
+

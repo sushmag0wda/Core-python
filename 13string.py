@@ -189,29 +189,6 @@ eid = int(input("Enter eid: "))
 
 print("name={}\nage={}\neid={}".format(name, age, eid))
 
-
-
-#🐍 1️⃣1️⃣ Integer Interning (Memory Concept)
-
-a = 10
-b = 10
-c = 10
-
-print(id(a), id(b), id(c))   # Same ID (small integers cached)
-
-d = 20
-e = 20
-f = 20
-
-print(id(d), id(e), id(f))   # Same ID
-
-print(a is b)   # True
-print(b is c)   # True
-print(c is f)   # False (different values)
-print(d is f)   # True
-
-#👉 Python caches small integers (usually -5 to 256).
-
 '''
 🟢 Question 4: Reverse a String (Without Inbuilt Functions)
 ✅ Goal
@@ -249,19 +226,10 @@ Example: "amar"
 
 Final Output: rama
 
-📌 Interview Tip
-
-Time Complexity → O(n²)
-(Because string concatenation creates new object each time)
-
-Better version uses list + join (but that’s advanced).
-
 🟢 Question 5: Remove Duplicate Characters
-✅ Goal
+✅ Goal :only unique characters
 
 Remove duplicate characters
-❌ No set()
-
 ✅ Code
 # -----------------------------------
 # REMOVE DUPLICATE CHARACTERS
@@ -274,6 +242,7 @@ for i in s:
         new = new + i
 print("After removing duplicates:", new)
 '''
+
 🧠 Example
 
 Input:
@@ -299,6 +268,28 @@ Helo
 ✔ First occurrence is kept
 ✔ Case-sensitive
 
+# -----------------------------------
+# Find Unique and Duplicate Characters in a String
+# -----------------------------------
+✅ Code
+'''
+s = "AAAABBCCDEFGGHHIIJK"
+
+result = ""
+duplicates = ""
+
+for i in range(len(s)):
+    if s[i] not in result:
+        result += s[i]
+    else:
+        if s[i] not in duplicates:
+            duplicates += s[i]
+
+print("Unique:", result)
+print("Duplicates:", duplicates)
+
+
+'''
 🟢 Question 6: Remove Duplicate Words in Sentence
 ✅ Goal
 
